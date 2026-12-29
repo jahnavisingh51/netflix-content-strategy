@@ -1,0 +1,187 @@
+﻿country,genre,country_title_count,country_total,country_genre_pct,global_pct,gap_vs_global
+Canada,International Movies,60,445,13.48,31.25,-17.77
+Canada,International TV Shows,25,445,5.62,15.34,-9.72
+Canada,Dramas,82,445,18.43,27.56,-9.13
+Canada,Romantic TV Shows,2,445,0.45,4.2,-3.75
+Canada,Stand-Up Comedy,2,445,0.45,3.89,-3.44
+Canada,British TV Shows,3,445,0.67,2.87,-2.2
+Canada,Docuseries,11,445,2.47,4.49,-2.02
+Canada,Crime TV Shows,15,445,3.37,5.34,-1.97
+Canada,Anime Series,2,445,0.45,2.0,-1.55
+Canada,Korean TV Shows,1,445,0.22,1.71,-1.49
+Canada,TV Dramas,32,445,7.19,8.66,-1.47
+Canada,Romantic Movies,25,445,5.62,6.99,-1.37
+Canada,Music & Musicals,14,445,3.15,4.26,-1.11
+Canada,Reality TV,9,445,2.02,2.9,-0.88
+Canada,Documentaries,42,445,9.44,9.87,-0.43
+Canada,Teen TV Shows,2,445,0.45,0.78,-0.33
+Canada,Science & Nature TV,4,445,0.9,1.04,-0.14
+Canada,Faith & Spirituality,3,445,0.67,0.74,-0.07
+Canada,Action & Adventure,44,445,9.89,9.75,0.14
+Canada,TV Comedies,30,445,6.74,6.6,0.14
+Canada,LGBTQ Movies,6,445,1.35,1.16,0.19
+Canada,Sports Movies,13,445,2.92,2.49,0.43
+Canada,Movies,5,445,1.12,0.65,0.47
+Canada,TV Thrillers,5,445,1.12,0.65,0.47
+Canada,Cult Movies,6,445,1.35,0.81,0.54
+Canada,Classic & Cult TV,4,445,0.9,0.32,0.58
+Canada,TV Action & Adventure,12,445,2.7,1.91,0.79
+Canada,TV Mysteries,9,445,2.02,1.11,0.91
+Canada,TV Horror,8,445,1.8,0.85,0.95
+Canada,TV Sci-Fi & Fantasy,9,445,2.02,0.95,1.07
+Canada,Independent Movies,44,445,9.89,8.58,1.31
+Canada,Comedies,94,445,21.12,19.01,2.11
+Canada,Sci-Fi & Fantasy,28,445,6.29,2.76,3.53
+Canada,Horror Movies,36,445,8.09,4.05,4.04
+Canada,Thrillers,49,445,11.01,6.55,4.46
+Canada,Kids' TV,61,445,13.71,5.12,8.59
+Canada,Children & Family Movies,80,445,17.98,7.28,10.7
+France,Comedies,51,393,12.98,19.01,-6.03
+France,International TV Shows,43,393,10.94,15.34,-4.4
+France,Romantic TV Shows,2,393,0.51,4.2,-3.69
+France,Docuseries,7,393,1.78,4.49,-2.71
+France,Stand-Up Comedy,5,393,1.27,3.89,-2.62
+France,Reality TV,2,393,0.51,2.9,-2.39
+France,British TV Shows,2,393,0.51,2.87,-2.36
+France,Music & Musicals,8,393,2.04,4.26,-2.22
+France,TV Dramas,27,393,6.87,8.66,-1.79
+France,Horror Movies,10,393,2.54,4.05,-1.51
+France,Children & Family Movies,23,393,5.85,7.28,-1.43
+France,Romantic Movies,22,393,5.6,6.99,-1.39
+France,LGBTQ Movies,1,393,0.25,1.16,-0.91
+France,Science & Nature TV,1,393,0.25,1.04,-0.79
+France,TV Sci-Fi & Fantasy,1,393,0.25,0.95,-0.7
+France,TV Mysteries,2,393,0.51,1.11,-0.6
+France,TV Comedies,24,393,6.11,6.6,-0.49
+France,Movies,1,393,0.25,0.65,-0.4
+France,Stand-Up Comedy & Talk Shows,1,393,0.25,0.64,-0.39
+France,TV Action & Adventure,6,393,1.53,1.91,-0.38
+France,Action & Adventure,37,393,9.41,9.75,-0.34
+France,Cult Movies,2,393,0.51,0.81,-0.3
+France,Sci-Fi & Fantasy,10,393,2.54,2.76,-0.22
+France,TV Horror,3,393,0.76,0.85,-0.09
+France,Faith & Spirituality,3,393,0.76,0.74,0.02
+France,TV Thrillers,3,393,0.76,0.65,0.11
+France,Classic Movies,6,393,1.53,1.32,0.21
+France,Crime TV Shows,23,393,5.85,5.34,0.51
+France,Sports Movies,12,393,3.05,2.49,0.56
+France,Documentaries,44,393,11.2,9.87,1.33
+France,Thrillers,44,393,11.2,6.55,4.65
+France,Kids' TV,43,393,10.94,5.12,5.82
+France,Independent Movies,73,393,18.58,8.58,10.0
+France,Dramas,167,393,42.49,27.56,14.93
+France,International Movies,207,393,52.67,31.25,21.42
+India,International TV Shows,66,1046,6.31,15.34,-9.03
+India,Documentaries,27,1046,2.58,9.87,-7.29
+India,TV Dramas,28,1046,2.68,8.66,-5.98
+India,Children & Family Movies,26,1046,2.49,7.28,-4.79
+India,Crime TV Shows,9,1046,0.86,5.34,-4.48
+India,TV Comedies,26,1046,2.49,6.6,-4.11
+India,Kids' TV,12,1046,1.15,5.12,-3.97
+India,Docuseries,9,1046,0.86,4.49,-3.63
+India,Stand-Up Comedy,6,1046,0.57,3.89,-3.32
+India,Romantic TV Shows,12,1046,1.15,4.2,-3.05
+India,British TV Shows,3,1046,0.29,2.87,-2.58
+India,Reality TV,6,1046,0.57,2.9,-2.33
+India,Sci-Fi & Fantasy,12,1046,1.15,2.76,-1.61
+India,TV Action & Adventure,5,1046,0.48,1.91,-1.43
+India,LGBTQ Movies,2,1046,0.19,1.16,-0.97
+India,TV Mysteries,2,1046,0.19,1.11,-0.92
+India,Sports Movies,17,1046,1.63,2.49,-0.86
+India,Horror Movies,35,1046,3.35,4.05,-0.7
+India,Teen TV Shows,1,1046,0.1,0.78,-0.68
+India,TV Sci-Fi & Fantasy,3,1046,0.29,0.95,-0.66
+India,Faith & Spirituality,4,1046,0.38,0.74,-0.36
+India,TV Thrillers,3,1046,0.29,0.65,-0.36
+India,Stand-Up Comedy & Talk Shows,3,1046,0.29,0.64,-0.35
+India,Cult Movies,5,1046,0.48,0.81,-0.33
+India,Classic Movies,11,1046,1.05,1.32,-0.27
+India,TV Horror,7,1046,0.67,0.85,-0.18
+India,TV Shows,3,1046,0.29,0.18,0.11
+India,Thrillers,92,1046,8.8,6.55,2.25
+India,Action & Adventure,137,1046,13.1,9.75,3.35
+India,Romantic Movies,120,1046,11.47,6.99,4.48
+India,Music & Musicals,96,1046,9.18,4.26,4.92
+India,Independent Movies,167,1046,15.97,8.58,7.39
+India,Comedies,323,1046,30.88,19.01,11.87
+India,Dramas,662,1046,63.29,27.56,35.73
+India,International Movies,864,1046,82.6,31.25,51.35
+United Kingdom,International Movies,170,806,21.09,31.25,-10.16
+United Kingdom,Comedies,91,806,11.29,19.01,-7.72
+United Kingdom,TV Dramas,36,806,4.47,8.66,-4.19
+United Kingdom,Dramas,197,806,24.44,27.56,-3.12
+United Kingdom,Romantic TV Shows,11,806,1.36,4.2,-2.84
+United Kingdom,Romantic Movies,38,806,4.71,6.99,-2.28
+United Kingdom,Spanish-Language TV Shows,1,806,0.12,1.98,-1.86
+United Kingdom,Children & Family Movies,46,806,5.71,7.28,-1.57
+United Kingdom,Stand-Up Comedy,21,806,2.61,3.89,-1.28
+United Kingdom,TV Comedies,44,806,5.46,6.6,-1.14
+United Kingdom,TV Mysteries,2,806,0.25,1.11,-0.86
+United Kingdom,TV Action & Adventure,9,806,1.12,1.91,-0.79
+United Kingdom,TV Horror,2,806,0.25,0.85,-0.6
+United Kingdom,Horror Movies,28,806,3.47,4.05,-0.58
+United Kingdom,Stand-Up Comedy & Talk Shows,1,806,0.12,0.64,-0.52
+United Kingdom,TV Sci-Fi & Fantasy,4,806,0.5,0.95,-0.45
+United Kingdom,TV Thrillers,2,806,0.25,0.65,-0.4
+United Kingdom,LGBTQ Movies,7,806,0.87,1.16,-0.29
+United Kingdom,Movies,4,806,0.5,0.65,-0.15
+United Kingdom,Faith & Spirituality,5,806,0.62,0.74,-0.12
+United Kingdom,Cult Movies,7,806,0.87,0.81,0.06
+United Kingdom,Sports Movies,21,806,2.61,2.49,0.12
+United Kingdom,Kids' TV,43,806,5.33,5.12,0.21
+United Kingdom,Music & Musicals,36,806,4.47,4.26,0.21
+United Kingdom,International TV Shows,128,806,15.88,15.34,0.54
+United Kingdom,Classic & Cult TV,7,806,0.87,0.32,0.55
+United Kingdom,Independent Movies,74,806,9.18,8.58,0.6
+United Kingdom,Crime TV Shows,48,806,5.96,5.34,0.62
+United Kingdom,Action & Adventure,84,806,10.42,9.75,0.67
+United Kingdom,Classic Movies,16,806,1.99,1.32,0.67
+United Kingdom,Thrillers,61,806,7.57,6.55,1.02
+United Kingdom,Reality TV,35,806,4.34,2.9,1.44
+United Kingdom,Sci-Fi & Fantasy,35,806,4.34,2.76,1.58
+United Kingdom,Science & Nature TV,27,806,3.35,1.04,2.31
+United Kingdom,Documentaries,128,806,15.88,9.87,6.01
+United Kingdom,Docuseries,89,806,11.04,4.49,6.55
+United Kingdom,British TV Shows,225,806,27.92,2.87,25.05
+United States,International Movies,166,3690,4.5,31.25,-26.75
+United States,International TV Shows,74,3690,2.01,15.34,-13.33
+United States,Dramas,835,3690,22.63,27.56,-4.93
+United States,Romantic TV Shows,44,3690,1.19,4.2,-3.01
+United States,TV Dramas,232,3690,6.29,8.66,-2.37
+United States,British TV Shows,24,3690,0.65,2.87,-2.22
+United States,Korean TV Shows,3,3690,0.08,1.71,-1.63
+United States,Anime Series,18,3690,0.49,2.0,-1.51
+United States,Crime TV Shows,145,3690,3.93,5.34,-1.41
+United States,Spanish-Language TV Shows,29,3690,0.79,1.98,-1.19
+United States,Romantic Movies,225,3690,6.1,6.99,-0.89
+United States,Anime Features,7,3690,0.19,0.81,-0.62
+United States,Comedies,680,3690,18.43,19.01,-0.58
+United States,Music & Musicals,147,3690,3.98,4.26,-0.28
+United States,TV Shows,4,3690,0.11,0.18,-0.07
+United States,Movies,22,3690,0.6,0.65,-0.05
+United States,TV Thrillers,27,3690,0.73,0.65,0.08
+United States,Teen TV Shows,33,3690,0.89,0.78,0.11
+United States,Classic & Cult TV,17,3690,0.46,0.32,0.14
+United States,TV Horror,37,3690,1.0,0.85,0.15
+United States,Stand-Up Comedy & Talk Shows,33,3690,0.89,0.64,0.25
+United States,TV Mysteries,51,3690,1.38,1.11,0.27
+United States,Science & Nature TV,49,3690,1.33,1.04,0.29
+United States,TV Comedies,258,3690,6.99,6.6,0.39
+United States,Faith & Spirituality,42,3690,1.14,0.74,0.4
+United States,Reality TV,123,3690,3.33,2.9,0.43
+United States,LGBTQ Movies,63,3690,1.71,1.16,0.55
+United States,Sports Movies,113,3690,3.06,2.49,0.57
+United States,Cult Movies,52,3690,1.41,0.81,0.6
+United States,TV Action & Adventure,94,3690,2.55,1.91,0.64
+United States,Kids' TV,214,3690,5.8,5.12,0.68
+United States,TV Sci-Fi & Fantasy,60,3690,1.63,0.95,0.68
+United States,Docuseries,192,3690,5.2,4.49,0.71
+United States,Classic Movies,81,3690,2.2,1.32,0.88
+United States,Action & Adventure,404,3690,10.95,9.75,1.2
+United States,Thrillers,292,3690,7.91,6.55,1.36
+United States,Horror Movies,201,3690,5.45,4.05,1.4
+United States,Stand-Up Comedy,216,3690,5.85,3.89,1.96
+United States,Independent Movies,390,3690,10.57,8.58,1.99
+United States,Sci-Fi & Fantasy,181,3690,4.91,2.76,2.15
+United States,Children & Family Movies,390,3690,10.57,7.28,3.29
+United States,Documentaries,512,3690,13.88,9.87,4.01
