@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2578b82435b04a64a22c",
+  "displayName": "Regional Content Intelligence",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 820
+}
