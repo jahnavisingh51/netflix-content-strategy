@@ -1,0 +1,46 @@
+/// 5 evidence-based content opportunity hypotheses for Page 3 table visual.
+table OpportunitySummary
+	lineageTag: 9f94dd1f-7f7c-43ac-a2e0-594e6bcb717c
+
+	column Theme
+		dataType: string
+		lineageTag: ff3500d7-160c-419b-80b1-ff8d1d535236
+		summarizeBy: none
+		sourceColumn: Theme
+
+	column Signal
+		dataType: string
+		lineageTag: 9d9ee04b-2fb9-4be4-9221-49188a66c96c
+		summarizeBy: none
+		sourceColumn: Signal
+
+	column Evidence
+		dataType: string
+		lineageTag: 0ce4afb6-fd6a-42f9-a348-c9ac3ba2c574
+		summarizeBy: none
+		sourceColumn: Evidence
+
+	column 'Possible Action'
+		dataType: string
+		lineageTag: 3c9be951-e0ab-4b29-ad60-77fb774e06a1
+		summarizeBy: none
+		sourceColumn: Possible Action
+
+	column Limitation
+		dataType: string
+		lineageTag: ddb423ee-9b80-4a27-bbac-e7f4298ce1e9
+		summarizeBy: none
+		sourceColumn: Limitation
+
+	partition OpportunitySummary = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\sjahn\Downloads\netflixdataproject\netflix-content-strategy\data\cleaned\opportunity_summary.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"Theme", type text}, {"Signal", type text}, {"Evidence", type text}, {"Possible Action", type text}, {"Limitation", type text}}, "en-US")
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
