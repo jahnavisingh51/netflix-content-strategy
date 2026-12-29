@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Data — raw file is large; cleaned outputs are reproducible
+data/raw/netflix_titles.csv
+data/netflix_analysis.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp scripts used during project setup (not core deliverables)
+scripts/05_build_pbip.py
+scripts/06_download_as_dlls.py
+scripts/07_install_pbir_schemas.py
+scripts/08_fix_tmdl_partitions.py
+scripts/09_restore_dax_measures.py
+scripts/10_add_headers.py
+scripts/11_upgrade_cards.py
+scripts/check_tmdl_syntax.py
+scripts/find_shape_format.py
+scripts/find_cardvisual.py
