@@ -1,0 +1,311 @@
+/// Netflix catalogue fact table — 8,807 titles, snapshot ~Sept 2021. 'country' = producing country, NOT viewer location.
+table Titles
+	lineageTag: e77c2e41-22eb-4195-9101-dbb073780bd1
+
+	/// Dynamic year range label for page titles.
+	measure 'Selected Year Label' =
+			VAR MinY = MIN( Titles[year_added] )
+			VAR MaxY = MAX( Titles[year_added] )
+			RETURN
+			    IF( MinY = MaxY,
+			        FORMAT( MinY, "0" ),
+			        FORMAT( MinY, "0" ) & "–" & FORMAT( MaxY, "0" )
+			    )
+		lineageTag: c1445497-44eb-48ab-a536-326e5758700f
+
+	/// Genre share of titles added in the filtered year.
+	measure 'Genre Share of Year %' =
+			VAR TitlesThisYear =
+			    CALCULATE(
+			        DISTINCTCOUNT( Titles[show_id] ),
+			        ALLSELECTED( BridgeGenre[genre] )
+			    )
+			RETURN
+			    DIVIDE( DISTINCTCOUNT( Titles[show_id] ), TitlesThisYear, 0 ) * 100
+		formatString: 0.00"%"
+		lineageTag: eabb88b9-69f0-47e1-b654-7933654c3e3c
+
+	/// Share of catalogue from top 5 producing countries.
+	measure 'Top5 Country Share %' =
+			DIVIDE(
+			    [Top5 Country Titles],
+			    CALCULATE( [Total Titles], REMOVEFILTERS( BridgeCountry ) ),
+			    0
+			) * 100
+		formatString: 0.0"%"
+		lineageTag: 30c3c1f5-e7fa-4229-9dde-d5f7b069835e
+
+	/// Titles from top-5 producing countries (dynamic).
+	measure 'Top5 Country Titles' =
+			VAR Top5 =
+			    TOPN(
+			        5,
+			        FILTER( ALL( BridgeCountry[country] ), BridgeCountry[country] <> "Unknown" ),
+			        CALCULATE( DISTINCTCOUNT( BridgeCountry[show_id] ) ),
+			        DESC
+			    )
+			RETURN
+			    CALCULATE(
+			        DISTINCTCOUNT( Titles[show_id] ),
+			        KEEPFILTERS( BridgeCountry[country] IN Top5 )
+			    )
+		formatString: #,0
+		lineageTag: ed390e7e-4f1b-40e6-b19d-55af6dd3249b
+
+	/// Average release-to-add lag.
+	measure 'Avg Lag Years' =
+			CALCULATE(
+			    AVERAGEX( Titles, Titles[years_to_add] ),
+			    Titles[lag_flag] = "ok",
+			    NOT ISBLANK( Titles[years_to_add] )
+			)
+		formatString: 0.0
+		lineageTag: 56172c71-627b-4eea-ac1f-18a00e339b58
+
+	/// Median release-to-add lag in years. Excludes data errors and missing dates. Catalogue timing metric only.
+	measure 'Median Lag Years' =
+			CALCULATE(
+			    MEDIANX( Titles, Titles[years_to_add] ),
+			    Titles[lag_flag] = "ok",
+			    NOT ISBLANK( Titles[years_to_add] )
+			)
+		formatString: 0.0
+		lineageTag: 58b0ff91-8239-4220-b09e-8694942f4ea2
+
+	/// Median TV show season count.
+	measure 'Median TV Seasons' =
+			CALCULATE(
+			    MEDIANX( Titles, Titles[tv_seasons] ),
+			    Titles[type] = "TV Show",
+			    NOT ISBLANK( Titles[tv_seasons] )
+			)
+		formatString: 0.0
+		lineageTag: c1ae4d8e-c593-4525-85d2-f088f6365963
+
+	/// Median movie runtime in minutes.
+	measure 'Median Movie Duration' =
+			CALCULATE(
+			    MEDIANX( Titles, Titles[movie_duration_min] ),
+			    Titles[type] = "Movie",
+			    NOT ISBLANK( Titles[movie_duration_min] )
+			)
+		formatString: 0.0
+		lineageTag: 7463c8f0-d048-40bb-9e57-c7aa073b0880
+
+	measure 'TV Show %' = DIVIDE( [Total TV Shows], [Total Titles], 0 ) * 100
+		formatString: 0.0"%"
+		lineageTag: 33548cb5-55db-4f35-97be-1593c2b06c16
+
+	measure 'Movie %' = DIVIDE( [Total Movies], [Total Titles], 0 ) * 100
+		formatString: 0.0"%"
+		lineageTag: 3b3f96be-a00a-43f8-915f-9c6bef3af170
+
+	/// Distinct producing countries, excluding Unknown.
+	measure 'Distinct Countries' = CALCULATE( DISTINCTCOUNT( BridgeCountry[country] ), BridgeCountry[country] <> "Unknown" )
+		formatString: #,0
+		lineageTag: fba5815a-a078-4ed9-a674-f9300691c952
+
+	/// TV Shows only.
+	measure 'Total TV Shows' = CALCULATE( DISTINCTCOUNT( Titles[show_id] ), Titles[type] = "TV Show" )
+		formatString: #,0
+		lineageTag: fc702d67-060e-4f8e-8fb8-023ed6d5da1e
+
+	/// Movies only.
+	measure 'Total Movies' = CALCULATE( DISTINCTCOUNT( Titles[show_id] ), Titles[type] = "Movie" )
+		formatString: #,0
+		lineageTag: cc70ee8c-c3d6-4d97-b9f3-e7c7b13712ae
+
+	/// Total distinct titles. Always use this — never COUNT on bridge tables.
+	measure 'Total Titles' = DISTINCTCOUNT( Titles[show_id] )
+		formatString: #,0
+		lineageTag: 4f468e45-d6c8-4f96-9600-20c293e5f576
+
+	column show_id
+		dataType: string
+		lineageTag: 19bc8fbd-f53c-489b-a7f7-cafde6eb40af
+		summarizeBy: none
+		sourceColumn: show_id
+
+	column type
+		dataType: string
+		lineageTag: fa970513-3945-4deb-b1bf-2342110f8258
+		summarizeBy: none
+		sourceColumn: type
+
+	column title
+		dataType: string
+		lineageTag: e4df8441-cc8e-4c16-a4ad-2903658c3c73
+		summarizeBy: none
+		sourceColumn: title
+
+	column director
+		dataType: string
+		lineageTag: f279ccef-c15a-4b7c-8fff-afa3a0765cd3
+		summarizeBy: none
+		sourceColumn: director
+
+	column cast
+		dataType: string
+		lineageTag: 207b5c72-f7e3-446b-808a-b8102ad0cf01
+		summarizeBy: none
+		sourceColumn: cast
+
+	column country
+		dataType: string
+		lineageTag: 3cd6ef63-0bbf-4842-a5f2-d960fc6efbc7
+		summarizeBy: none
+		sourceColumn: country
+
+	column country_raw
+		dataType: string
+		lineageTag: 1b4b1d7e-73e4-45d4-aa48-71c55f070080
+		summarizeBy: none
+		sourceColumn: country_raw
+
+	column country_missing
+		dataType: boolean
+		lineageTag: 5d58c2ee-83b1-4816-9860-5a1ae2b53a2d
+		summarizeBy: none
+		sourceColumn: country_missing
+
+	column date_added
+		dataType: string
+		lineageTag: f9577592-6a19-4c08-83f9-963b0120ab62
+		summarizeBy: none
+		sourceColumn: date_added
+
+	column date_added_parsed
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ac755775-9b92-4bee-8689-e39783aeb9ba
+		summarizeBy: none
+		sourceColumn: date_added_parsed
+
+	column year_added
+		dataType: int64
+		formatString: 0
+		lineageTag: c719035a-aead-44bb-a276-6f1e1977b698
+		summarizeBy: sum
+		sourceColumn: year_added
+
+	column month_added
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a85835e-20da-41e5-8b68-40a0d530bbe8
+		summarizeBy: sum
+		sourceColumn: month_added
+
+	column month_name
+		dataType: string
+		lineageTag: 3b5bd6fe-1b98-48a3-ab30-9c6f9b0e258b
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column date_added_missing
+		dataType: boolean
+		lineageTag: 3284364d-585b-414d-af3b-13042550a226
+		summarizeBy: none
+		sourceColumn: date_added_missing
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: bd0db3f2-21c2-4299-a2da-694cafce1635
+		summarizeBy: sum
+		sourceColumn: release_year
+
+	column years_to_add
+		dataType: int64
+		formatString: 0
+		lineageTag: a3b05f64-abd8-46bd-b716-357838f94075
+		summarizeBy: sum
+		sourceColumn: years_to_add
+
+	column lag_flag
+		dataType: string
+		lineageTag: f4e7af39-3259-4bd2-8a7e-611b85d6874f
+		summarizeBy: none
+		sourceColumn: lag_flag
+
+	column rating
+		dataType: string
+		lineageTag: 4054e52e-9fe9-4ef0-9f8a-e4dd83cd03c9
+		summarizeBy: none
+		sourceColumn: rating
+
+	column rating_missing
+		dataType: boolean
+		lineageTag: 00dbe243-a7dc-467f-8e07-92820b0591b8
+		summarizeBy: none
+		sourceColumn: rating_missing
+
+	column rating_group
+		dataType: string
+		lineageTag: fa1fd65f-a927-41ba-8b26-b4e9318f2da0
+		summarizeBy: none
+		sourceColumn: rating_group
+
+	column duration
+		dataType: string
+		lineageTag: c6cd6857-bb32-454c-b37b-13a8691f0f70
+		summarizeBy: none
+		sourceColumn: duration
+
+	column movie_duration_min
+		dataType: double
+		formatString: 0.00
+		lineageTag: f49c5c3a-7405-48c2-9ab3-41b634bdca02
+		summarizeBy: sum
+		sourceColumn: movie_duration_min
+
+	column tv_seasons
+		dataType: double
+		formatString: 0.00
+		lineageTag: 91ac86ad-14de-4259-b03d-a9eec28f8c77
+		summarizeBy: sum
+		sourceColumn: tv_seasons
+
+	column duration_missing
+		dataType: boolean
+		lineageTag: f6878ada-3a7a-4b09-aa48-0d686a882aee
+		summarizeBy: none
+		sourceColumn: duration_missing
+
+	column listed_in
+		dataType: string
+		lineageTag: a02ca442-f9de-4982-8a8b-86e051939fea
+		summarizeBy: none
+		sourceColumn: listed_in
+
+	column description
+		dataType: string
+		lineageTag: 75d18835-b728-4099-a3b3-b783eea443cc
+		summarizeBy: none
+		sourceColumn: description
+
+	/// Runtime bucket for movie duration chart. Blank for TV Shows.
+	column 'Duration Bucket' =
+			IF(
+			    Titles[type] <> "Movie" || ISBLANK( Titles[movie_duration_min] ), BLANK(),
+			    IF( Titles[movie_duration_min] < 60,  "1. Under 60 min",
+			    IF( Titles[movie_duration_min] < 90,  "2. 60-89 min",
+			    IF( Titles[movie_duration_min] < 120, "3. 90-119 min",
+			    IF( Titles[movie_duration_min] < 150, "4. 120-149 min",
+			                                          "5. 150+ min" ) ) ) )
+			)
+		dataType: string
+		lineageTag: f5c8598d-81c0-4f03-b04a-1f41ba7be052
+		summarizeBy: none
+
+	partition Titles = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\sjahn\Downloads\netflixdataproject\netflix-content-strategy\data\cleaned\netflix_titles_clean.csv"), [Delimiter = ",", Columns = 26, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"show_id", type text}, {"type", type text}, {"title", type text}, {"director", type text}, {"cast", type text}, {"country", type text}, {"country_raw", type text}, {"country_missing", type logical}, {"date_added", type text}, {"date_added_parsed", type date}, {"year_added", Int64.Type}, {"month_added", Int64.Type}, {"month_name", type text}, {"date_added_missing", type logical}, {"release_year", Int64.Type}, {"years_to_add", Int64.Type}, {"lag_flag", type text}, {"rating", type text}, {"rating_missing", type logical}, {"rating_group", type text}, {"duration", type text}, {"movie_duration_min", type number}, {"tv_seasons", type number}, {"duration_missing", type logical}, {"listed_in", type text}, {"description", type text}}, "en-US")
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
