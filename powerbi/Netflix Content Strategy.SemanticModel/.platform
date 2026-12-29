@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Netflix Content Strategy"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f930043a-2256-42e2-9f55-dc3d2194885d"
+  }
+}
