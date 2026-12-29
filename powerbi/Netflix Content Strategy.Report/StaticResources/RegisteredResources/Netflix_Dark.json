@@ -1,0 +1,22 @@
+{
+  "background": "#141414",
+  "bad": "#E50914",
+  "dataColors": [
+    "#E50914",
+    "#B81D24",
+    "#B3B3B3",
+    "#E5E5E5",
+    "#831010",
+    "#8B8B8B",
+    "#FF6B6B",
+    "#CC0000"
+  ],
+  "foreground": "#FFFFFF",
+  "good": "#46D369",
+  "maximum": "#E50914",
+  "minimum": "#2A2A2A",
+  "name": "Netflix_Dark.json",
+  "neutral": "#F5A623",
+  "null": "#2A2A2A",
+  "tableAccent": "#E50914"
+}
