@@ -1,0 +1,10 @@
+relationship 4bb7fec7-e80d-4d70-977a-3878bfc1b02c
+	crossFilteringBehavior: bothDirections
+	fromColumn: BridgeGenre.show_id
+	toColumn: Titles.show_id
+
+relationship 3a137e14-3159-4b55-8bfc-90b2dbf5ae31
+	crossFilteringBehavior: bothDirections
+	fromColumn: BridgeCountry.show_id
+	toColumn: Titles.show_id
+
