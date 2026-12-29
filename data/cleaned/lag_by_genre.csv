@@ -1,0 +1,42 @@
+﻿type,genre,title_count,avg_lag_years,min_lag,max_lag
+Movie,Classic Movies,77,36.5,0.0,50.0
+Movie,Cult Movies,71,25.5,0.0,49.0
+Movie,Action & Adventure,850,9.2,0.0,48.0
+Movie,Anime Features,71,8.1,0.0,40.0
+Movie,Sci-Fi & Fantasy,241,7.0,0.0,38.0
+Movie,Comedies,1666,6.6,0.0,49.0
+Movie,Romantic Movies,613,6.2,0.0,48.0
+Movie,Dramas,2405,5.8,0.0,50.0
+Movie,Music & Musicals,372,5.5,0.0,49.0
+Movie,Horror Movies,356,5.1,0.0,45.0
+Movie,Children & Family Movies,639,5.0,0.0,49.0
+Movie,International Movies,2741,4.9,0.0,50.0
+Movie,Thrillers,576,4.3,0.0,43.0
+Movie,Sports Movies,219,4.3,0.0,45.0
+Movie,Independent Movies,753,4.1,0.0,46.0
+Movie,Movies,57,3.5,0.0,26.0
+Movie,Faith & Spirituality,65,3.0,0.0,13.0
+Movie,LGBTQ Movies,102,2.5,0.0,26.0
+Movie,Stand-Up Comedy,342,2.4,0.0,37.0
+Movie,Documentaries,856,2.0,0.0,49.0
+TV Show,Classic & Cult TV,25,12.9,0.0,50.0
+TV Show,Anime Series,175,4.2,0.0,37.0
+TV Show,Kids' TV,447,3.1,0.0,38.0
+TV Show,Teen TV Shows,69,3.0,0.0,22.0
+TV Show,Romantic TV Shows,368,2.6,0.0,18.0
+TV Show,British TV Shows,252,2.6,0.0,44.0
+TV Show,TV Comedies,569,2.4,0.0,50.0
+TV Show,TV Sci-Fi & Fantasy,82,2.3,0.0,25.0
+TV Show,Korean TV Shows,151,2.0,0.0,11.0
+TV Show,International TV Shows,1347,1.9,0.0,46.0
+TV Show,TV Action & Adventure,167,1.8,0.0,25.0
+TV Show,Spanish-Language TV Shows,172,1.7,0.0,38.0
+TV Show,TV Dramas,759,1.6,0.0,33.0
+TV Show,Docuseries,393,1.6,0.0,29.0
+TV Show,Science & Nature TV,92,1.5,0.0,10.0
+TV Show,Reality TV,254,1.5,0.0,29.0
+TV Show,TV Thrillers,57,1.2,0.0,16.0
+TV Show,Crime TV Shows,467,1.2,0.0,27.0
+TV Show,TV Horror,75,0.9,0.0,8.0
+TV Show,TV Mysteries,97,0.8,0.0,20.0
+TV Show,Stand-Up Comedy & Talk Shows,56,0.5,0.0,9.0
