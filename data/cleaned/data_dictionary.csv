@@ -1,0 +1,32 @@
+﻿table,column,dtype,description
+netflix_titles_clean,show_id,str,"Unique title ID (s1 to s8807), assigned by Netflix/Kaggle"
+netflix_titles_clean,type,str,'Movie' or 'TV Show'
+netflix_titles_clean,title,str,Title name
+netflix_titles_clean,director,str,"Director(s); 'Unknown' where missing (2,634 rows)"
+netflix_titles_clean,cast,str,Lead cast; 'Unknown' where missing (825 rows)
+netflix_titles_clean,country,str,Primary producing/originating country; 'Unknown' for 831 rows. NOT viewer availability.
+netflix_titles_clean,country_raw,str,Original multi-value country string (comma-separated); see bridge_title_country for one-row-per-country
+netflix_titles_clean,country_missing,bool,True if country was null in raw data
+netflix_titles_clean,date_added,str,"Raw string from source, e.g. 'September 25, 2021'"
+netflix_titles_clean,date_added_parsed,date,Parsed date; null for 10 rows where raw was missing
+netflix_titles_clean,year_added,Int64,Calendar year the title was added to Netflix
+netflix_titles_clean,month_added,Int64,Calendar month number (1–12)
+netflix_titles_clean,month_name,str,"Month name, e.g. 'January'"
+netflix_titles_clean,date_added_missing,bool,True if date_added was null in raw data (10 rows)
+netflix_titles_clean,release_year,int,Original release year of the title
+netflix_titles_clean,years_to_add,float,year_added minus release_year. Measures time from release to Netflix addition. Does NOT indicate licensing date.
+netflix_titles_clean,lag_flag,str,"'ok', 'negative_lag' (data error), 'very_old_title' (>50 yr lag), or 'missing_date'"
+netflix_titles_clean,rating,str,"Maturity rating (TV-MA, PG-13, etc.). 4 rows filled as NR."
+netflix_titles_clean,rating_missing,bool,True if rating was null in raw data
+netflix_titles_clean,rating_group,str,Broad bucket: Kids / Family / Teen / Adult / Unrated
+netflix_titles_clean,duration,str,"Original duration string, e.g. '90 min' or '2 Seasons'"
+netflix_titles_clean,movie_duration_min,float,Runtime in minutes for Movies; null for TV Shows
+netflix_titles_clean,tv_seasons,float,Season count for TV Shows; null for Movies
+netflix_titles_clean,duration_missing,bool,True if duration was null in raw data (3 rows)
+netflix_titles_clean,listed_in,str,Raw multi-value genre tags; see bridge_title_genre for one-row-per-genre
+netflix_titles_clean,description,str,Short synopsis
+bridge_title_genre,show_id,str,FK to netflix_titles_clean.show_id
+bridge_title_genre,genre,str,"Single genre label, e.g. 'Dramas'"
+bridge_title_genre,genre_id,int,Surrogate key for the genre
+bridge_title_country,show_id,str,FK to netflix_titles_clean.show_id
+bridge_title_country,country,str,Single producing country name. 'Unknown' rows included.
