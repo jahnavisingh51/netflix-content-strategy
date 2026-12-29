@@ -1,0 +1,35 @@
+/// Title-genre bridge table — 19,323 rows. One row per title-genre pair. Use DISTINCTCOUNT(show_id) always, never COUNT(*).
+table BridgeGenre
+	lineageTag: 562aa294-f2fc-40ae-ac39-59319c2b732f
+
+	column show_id
+		dataType: string
+		lineageTag: 747d54a4-0bf5-45fd-a1af-69e00f4e7be0
+		summarizeBy: none
+		sourceColumn: show_id
+
+	column genre
+		dataType: string
+		lineageTag: 63ecca4f-284a-4eb2-9db4-0afd190ed4c8
+		summarizeBy: none
+		sourceColumn: genre
+
+	column genre_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 997af0b0-67c8-4256-98ed-9b5a32e4155d
+		summarizeBy: sum
+		sourceColumn: genre_id
+
+	partition BridgeGenre = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\sjahn\Downloads\netflixdataproject\netflix-content-strategy\data\cleaned\bridge_title_genre.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"show_id", type text}, {"genre", type text}, {"genre_id", Int64.Type}}, "en-US")
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
